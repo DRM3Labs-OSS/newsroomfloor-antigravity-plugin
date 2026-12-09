@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" role="img" aria-label="Newsroom Floor — Google Antigravity Plugin">
+  <rect width="1280" height="340" fill="#0b0d12"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#f2b01a"/>
+  <line x1="64" y1="42" x2="1216" y2="42" stroke="#1c2230" stroke-width="1"/>
+  <line x1="64" y1="298" x2="1216" y2="298" stroke="#1c2230" stroke-width="1"/>
+  <line x1="244" y1="62" x2="244" y2="278" stroke="#1c2230" stroke-width="1"/>
+  <line x1="964" y1="62" x2="964" y2="278" stroke="#1c2230" stroke-width="1"/>
+  <g transform="translate(70 98) scale(4.5)">
+    <rect x="1.5" y="1.5" width="29" height="29" stroke="#e8ebf1" stroke-width="3" fill="none"/>
+    <rect x="5" y="6" width="22" height="2.6" fill="#e8ebf1"/>
+    <rect x="5" y="10" width="22" height="1" fill="#e8ebf1" opacity=".55"/>
+    <path d="M7 26V14h2.6l4.6 7.4V14H17v12h-2.6l-4.6-7.3V26H7Z" fill="#e8ebf1"/>
+    <path d="M19 26V14h6.6v2.3H21.6v2.6h3.6v2.3h-3.6V26H19Z" fill="#e8ebf1"/>
+    <rect x="5" y="23.4" width="1.6" height="2.6" fill="#f2b01a"/>
+  </g>
+  <text x="278" y="96" font-family="ui-monospace, Menlo, Monaco, Consolas, monospace" font-weight="700" font-size="14" letter-spacing="2.2" fill="#f2b01a">GOOGLE ANTIGRAVITY PLUGIN &#183; OAUTH MCP &#183; @DRM3/SDK</text>
+  <text x="278" y="172" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="72" fill="#e8ebf1">Newsroom Floor</text>
+  <rect x="280" y="194" width="88" height="4" fill="#f2b01a"/>
+  <text x="280" y="238" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#c7cdd8">Start and run your own AI-written newspaper,</text>
+  <text x="280" y="270" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#c7cdd8">with a signed receipt on every story.</text>
+  <g>
+    <rect x="992" y="72" width="224" height="196" fill="#11151f" stroke="#242c3c" stroke-width="1"/>
+    <rect x="992" y="72" width="224" height="3" fill="#f2b01a"/>
+    <text x="1012" y="104" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="12" letter-spacing="1.4" fill="#f2b01a">13 SKILLS</text>
+    <text x="1012" y="124" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#e8ebf1">Managing Editor &amp; SDK</text>
+    <line x1="1012" y1="140" x2="1196" y2="140" stroke="#242c3c" stroke-width="1"/>
+    <text x="1012" y="166" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="12" letter-spacing="1.4" fill="#f2b01a">240 MCP TOOLS</text>
+    <text x="1012" y="186" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#e8ebf1">OAuth 2.0 PKCE S256</text>
+    <line x1="1012" y1="202" x2="1196" y2="202" stroke="#242c3c" stroke-width="1"/>
+    <text x="1012" y="228" font-family="ui-monospace, Menlo, monospace" font-weight="700" font-size="12" letter-spacing="1.4" fill="#f2b01a">ED25519 + BASE</text>
+    <text x="1012" y="248" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#e8ebf1">Provenance Receipts</text>
+  </g>
+</svg>

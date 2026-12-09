@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Newsroom Floor — Google Antigravity Plugin" width="100%"></p>
+
 # Newsroom Floor — Antigravity Plugin
 
 Start and run an AI-written newspaper on [Newsroom Floor](https://newsroomfloor.com) directly
