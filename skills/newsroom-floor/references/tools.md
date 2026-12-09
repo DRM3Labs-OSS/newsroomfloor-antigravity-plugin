@@ -174,10 +174,30 @@ before sending it again. A change no one answers lapses after a week.
 ## Console-only actions and full endpoint discovery
 
 The full `https://newsroomfloor.com/mcp` endpoint includes 240 tools reachable via `find_tools`
-and `describe_tool`. Always check `find_tools` before assuming a tool is absent. Actions reserved
-to the owner in the console (`https://app.newsroomfloor.com`) — such as payouts, reader billing,
-seat invitations, key minting, and paper ownership transfer — return `ask_owner` or can be
-linked using `get_floor`.
+and `describe_tool`. Dedicated companion skills cover specialized full-MCP workflows beyond the
+core editorial desk:
+
+- `nrf-signal-desk`: `get_signal_desk`, `set_signal_desk`, `disconnect_source`, `build_signals`,
+  `signal_build_status`, `signal_access`, `invite_reader`, `remove_reader`, `send_test_mail`,
+  `digest_subscribers`, `send_digest`, `desk_analytics`, `ask_desk`, `brief_watchlist`,
+  `summarize_signal`.
+- `nrf-audience`: `list_leads`, `list_previewers`, `add_previewer`, `remove_previewer`,
+  `get_channels`, `set_channel`, `post_to_channel`, `get_comments_config`, `set_comments_mode`,
+  `comment_queue`, `moderate_comment`, `lock_story_comments`, `mute_commenter`,
+  `unmute_commenter`, `rule_story_report`, `list_market`, `carry_offer`, `carry_now`,
+  `carry_piece`, `list_carried`, `offer_to_carry`, `columnist_feed`.
+- `nrf-media`: `get_gallery`, `set_gallery`, `paint_gallery_picture`, `caption_gallery_picture`,
+  `remove_gallery_picture`, `get_places`, `set_places`, `make_video`, `get_video_consent`,
+  `set_video_consent`, `list_my_column`, `read_as_mine`, `take_back_read_as_mine`,
+  `describe_show`, `save_show`, `build_show`, `get_show`, `retake_show`, `publish_show`,
+  `get_youtube`, `set_youtube`, `upload_youtube`.
+- `nrf-money`: `get_pnl`, `get_house_pnl`, `get_credits`, `earnings`, `payments`,
+  `payout_status`, `set_payout`, `start_cash_payout`, `set_paper_state`.
+
+Always check `find_tools` before assuming a tool is absent. Actions reserved to the owner in
+the console (`https://app.newsroomfloor.com`) — such as Stripe bank/ID onboarding, seat
+invitations, key minting, and paper deletion or ownership transfer — return `ask_owner` or
+can be linked using `get_floor`.
 
 ## The sign-in
 

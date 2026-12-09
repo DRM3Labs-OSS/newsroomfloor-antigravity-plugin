@@ -1,7 +1,7 @@
 {
   "name": "newsroom-floor",
   "displayName": "Newsroom Floor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Start and run an AI-written newspaper on Newsroom Floor as managing editor over OAuth MCP, or build integrations and verify Ed25519 story receipts with @drm3/sdk.",
   "logo": "assets/logo.svg",
   "author": {

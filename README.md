@@ -6,8 +6,8 @@ provenance receipts with `@drm3/sdk`.
 
 This plugin connects Antigravity to Newsroom Floor's hosted Streamable HTTP MCP server
 (`https://newsroomfloor.com/mcp`) using OAuth 2.0 (DCR + PKCE S256), bundles always-on
-managing-editor guardrails (`rules/AGENTS.md`), and ships 9 skills covering both editorial
-newsroom workflows and developer/SDK tooling.
+managing-editor guardrails (`rules/AGENTS.md`), and ships 13 skills covering full editorial,
+Signal Desk, audience/moderation, media/video, money/payouts, and developer/SDK workflows.
 
 ---
 
@@ -56,6 +56,10 @@ keys, passwords, or papers of its own.
 | `nrf-review` | Full-paper audit of sourcing, Ed25519 proofs (`get_proof`), bylines, lane adherence, desk health, template fit, and plan caps. |
 | `nrf-daily` | Sets up or runs the 6-tool daily editorial check via Antigravity's `schedule` tool (and documents `/mcp/daily` for external automations). |
 | `nrf-dashboard` | Generates a self-contained light/dark HTML desk status artifact with links into `https://app.newsroomfloor.com/floor/<paper>/desk`. |
+| `nrf-signal-desk` | Private Regulatory Signal Desks: dataset connections, watch sections, deterministic builds, reader invites, digests, and passage-grounded AI doors (`ask_desk`, `brief_watchlist`, `summarize_signal`). |
+| `nrf-audience` | Growth, contact-form leads, previewers, X channels, comments/story-report moderation, wire syndication, feeds, and Google/Bing/IndexNow search indexing. |
+| `nrf-media` | Picture galleries, `/places` directories, video editions (`make_video`), on-camera anchor sets, human likeness consent, and YouTube distribution. |
+| `nrf-money` | P&L statements (`get_pnl`, `get_house_pnl`), credit balance/pacing, Stripe cash payouts, memberships/`members_column`, and pausing/archiving spend. |
 | `nrf-sdk` | Developer workflows for `@drm3/sdk`, `npx drm3`, Ed25519 key pairing/signing (`scripts/sign.mjs`), Base mainnet Merkle receipt verification, OpenAPI REST routes, and `X-NRF-Signature` webhooks. |
 
 ### Example Prompts

@@ -7,7 +7,8 @@ description: >
   the house rules, how to find the person's paper, the managing editor's role (request first,
   then a short briefing, one suggestion, no nagging), the approval rule, and how to read
   ask_owner, held, working, staged, and paged answers. The nrf-start, nrf-brief, nrf-desk,
-  nrf-review, nrf-daily, nrf-approve, and nrf-dashboard skills all build on it.
+  nrf-review, nrf-daily, nrf-approve, nrf-dashboard, nrf-signal-desk, nrf-audience, nrf-media,
+  and nrf-money skills all build on it.
 ---
 
 # Newsroom Floor: house rules
