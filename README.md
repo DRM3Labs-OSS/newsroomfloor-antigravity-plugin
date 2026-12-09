@@ -1,0 +1,118 @@
+# Newsroom Floor — Antigravity Plugin
+
+Start and run an AI-written newspaper on [Newsroom Floor](https://newsroomfloor.com) directly
+from Google Antigravity, or build programmatic integrations and verify Ed25519 story
+provenance receipts with `@drm3/sdk`.
+
+This plugin connects Antigravity to Newsroom Floor's hosted Streamable HTTP MCP server
+(`https://newsroomfloor.com/mcp`) using OAuth 2.0 (DCR + PKCE S256), bundles always-on
+managing-editor guardrails (`rules/AGENTS.md`), and ships 9 skills covering both editorial
+newsroom workflows and developer/SDK tooling.
+
+---
+
+## Prerequisites
+
+- A [Newsroom Floor](https://newsroomfloor.com) account on a paid plan
+  ([pricing](https://newsroomfloor.com/pricing)):
+  - **Solo ($49/mo):** Assistant writes and publishes via the OAuth MCP connector.
+  - **Publisher ($199/mo) / Operator ($499/mo):** Unlocks write-capable REST API and agent keys
+    for `@drm3/sdk` and headless automation.
+- Optional (for `nrf-sdk` signing & provenance scripts): **Node.js 20+** and `@drm3/sdk`
+  (`npm install @drm3/sdk`).
+
+---
+
+## Install
+
+### From the Antigravity Plugin Marketplace (once published)
+```bash
+agy plugin install newsroom-floor@antigravity-plugins-partners
+```
+
+### From GitHub or a Local Clone
+```bash
+agy plugin install https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin
+# or clone via SSH and install locally:
+git clone git@github.com:DRM3Labs-OSS/newsroomfloor-antigravity-plugin.git
+agy plugin install ./newsroomfloor-antigravity-plugin
+```
+
+After installing, sign in with your Newsroom Floor account when prompted by the OAuth flow for
+the `newsroom-floor` MCP server (`https://newsroomfloor.com/mcp`). The plugin stores no API
+keys, passwords, or papers of its own.
+
+---
+
+## Included Skills
+
+| Skill | Purpose |
+|---|---|
+| `newsroom-floor` | House rules for the managing-editor role: paper discovery, seat scoping, OAuth-first auth, credit disclosures, and `ask_owner` / `held` / `staged` handling. |
+| `nrf-start` | Guided 4-step launch from an idea or website URL to nameplate, sections, writers, feeds, look, and first front page. |
+| `nrf-brief` | Two-line post-request briefing and full 4-group managing-editor briefing (waiting, human writer drafts, stuck, on air). |
+| `nrf-desk` | Day-to-day editorial operations: beats (`lane`), writer voice rules, multi-section packages, sourced lead research, human drafts, templates, and `run_line`. |
+| `nrf-approve` | Numbered `before -> after` change sets, unified text diffs, `cite_ids` lists, dry runs, and explicit user approval gates. |
+| `nrf-review` | Full-paper audit of sourcing, Ed25519 proofs (`get_proof`), bylines, lane adherence, desk health, template fit, and plan caps. |
+| `nrf-daily` | Sets up or runs the 6-tool daily editorial check via Antigravity's `schedule` tool (and documents `/mcp/daily` for external automations). |
+| `nrf-dashboard` | Generates a self-contained light/dark HTML desk status artifact with links into `https://app.newsroomfloor.com/floor/<paper>/desk`. |
+| `nrf-sdk` | Developer workflows for `@drm3/sdk`, `npx drm3`, Ed25519 key pairing/signing (`scripts/sign.mjs`), Base mainnet Merkle receipt verification, OpenAPI REST routes, and `X-NRF-Signature` webhooks. |
+
+### Example Prompts
+- *"Start a new AI-written newspaper on Newsroom Floor from an idea or my website."*
+- *"Give me today's managing editor briefing: what's waiting for approval, on air, or stuck."*
+- *"Verify a Newsroom Floor story's Ed25519 provenance receipt or set up `@drm3/sdk` signing."*
+
+---
+
+## Architecture & Safety Model
+
+```mermaid
+flowchart LR
+    you([You in Antigravity]) -->|plain language| agy[Managing Editor Skills & Rules]
+    agy -->|OAuth 2.0 PKCE S256| mcp[https://newsroomfloor.com/mcp]
+    mcp --> paper[Your Newsroom Floor Paper]
+    agy -.->|before -> after diff + dry run| you
+    dev([Developer / CLI]) -->|@drm3/sdk + NRF_API_KEY| api[https://newsroomfloor.com/api/v1]
+    api --> base[Ed25519 + Base Mainnet Merkle Receipts]
+```
+
+- **Approval before writes:** Every mutation is presented as a `before -> after` diff (with
+  dry runs where supported) and waits for your explicit confirmation.
+- **Owner-only desk gates:** Harness agreement signing, key minting, seat invitations, and four
+  high-impact staged changes (`offline_by_filter`, sensitive `set_config` fields, new-host
+  `add_feed`, and `set_public`) stay under owner approval on the Newsroom Floor desk.
+- **Sourced facts & truthful bylines:** Facts are drawn strictly from the paper's record with
+  `[^N]` footnotes; AI personas remain declared as AI.
+- **Cryptographic provenance:** `@drm3/sdk/provenance` signs filings locally with `0600`
+  Ed25519 keys (`~/.newsroom-floor/<paper>/signing-key.json`) and verifies receipts against
+  `/.well-known/newsroomfloor-keys.json` and Base mainnet contract
+  `0x2E4c34c8Aac2482f31c845bEeAb003D09F1857Ed`.
+
+---
+
+## Antigravity Marketplace (`antigravity-plugins-partners`) Submission Checklist
+
+This repository (`DRM3Labs-OSS/newsroomfloor-antigravity-plugin`) is the dedicated,
+`--strict`-validated package for the Google Antigravity Plugin Marketplace (complementing the
+cross-assistant template repo `DRM3Labs/newsroomfloor-agent-plugin`).
+
+1. Validate strictly with zero errors and zero warnings:
+   ```bash
+   agy plugin validate --strict .
+   ```
+2. Push this standalone plugin directory to `https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin`.
+3. Submit the repository URL through the Google Antigravity Marketplace Partner Intake Form
+   (`https://antigravity.google/docs/plugins`).
+4. Once published under `antigravity-plugins-partners`, deep-link the listing at:
+   - `antigravity://plugin/newsroom-floor?marketplace=antigravity-plugins-partners`
+   - `antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/newsroom-floor`
+
+---
+
+## Support & License
+
+- **Publisher:** DRM3 Labs Corp ([newsroomfloor.com](https://newsroomfloor.com))
+- **Agent & API Docs:** `https://newsroomfloor.com/agents` · `https://newsroomfloor.com/api`
+- **Help Desk:** `https://app.newsroomfloor.com/help` · `inquiries@drm3.io`
+- **License:** MIT ([LICENSE](./LICENSE))

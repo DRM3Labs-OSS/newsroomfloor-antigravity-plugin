@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Newsroom Floor">
+  <rect x="12" y="12" width="104" height="104" rx="22" fill="#0b0d12" stroke="#2d3340" stroke-width="2"/>
+  <g transform="translate(27.2 27.2) scale(2.3)">
+    <rect x="1.5" y="1.5" width="29" height="29" stroke="#e8ebf1" stroke-width="3" fill="none"/>
+    <rect x="5" y="6" width="22" height="2.6" fill="#e8ebf1"/>
+    <rect x="5" y="10" width="22" height="1" fill="#e8ebf1" opacity=".55"/>
+    <path d="M7 26V14h2.6l4.6 7.4V14H17v12h-2.6l-4.6-7.3V26H7Z" fill="#e8ebf1"/>
+    <path d="M19 26V14h6.6v2.3H21.6v2.6h3.6v2.3h-3.6V26H19Z" fill="#e8ebf1"/>
+    <rect x="5" y="23.4" width="1.6" height="2.6" fill="#f2b01a"/>
+  </g>
+</svg>

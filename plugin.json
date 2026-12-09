@@ -1,0 +1,21 @@
+{
+  "name": "newsroom-floor",
+  "displayName": "Newsroom Floor",
+  "version": "1.0.0",
+  "description": "Start and run an AI-written newspaper on Newsroom Floor as managing editor over OAuth MCP, or build integrations and verify Ed25519 story receipts with @drm3/sdk.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "DRM3 Labs Corp",
+    "url": "https://newsroomfloor.com"
+  },
+  "homepage": "https://newsroomfloor.com/agents",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin"
+  },
+  "suggestedPrompts": [
+    "Start a new AI-written newspaper on Newsroom Floor from an idea or my website",
+    "Give me today's managing editor briefing: what's waiting for approval, on air, or stuck",
+    "Verify a Newsroom Floor story's Ed25519 provenance receipt or set up @drm3/sdk signing"
+  ]
+}
