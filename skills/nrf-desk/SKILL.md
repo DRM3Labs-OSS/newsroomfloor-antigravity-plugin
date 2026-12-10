@@ -73,15 +73,18 @@ Goal: every later piece by that writer carries the rule.
 ### Deep research written up as the lead
 1. Research widely: `search_record`, `search {web: true}`, `search_web`, and primary sources
    (filings, agencies, data). Read the full sources, not just snippets.
-2. File every source the piece will rely on into the paper's record (`push_source` /
-   `add_web_result`, or a folder via `create_folder` + `add_to_folder`), with approval. A fact
-   the assistant cannot file as a source does not go in the piece.
+2. Submit every public URL directly with `push_source {url, agree: true}` or
+   `push_sources {items: [{url}], agree: true}` so Newsroom Floor fetches the page itself and seals
+   a signed `fetch_receipt` (or `add_web_result`, or a folder via `create_folder` + `add_to_folder`),
+   with approval. Never paste self-scraped article text unless URL fetch fails first. A fact the
+   assistant cannot file as a source does not go in the piece.
 3. Either let Newsroom Floor write it (`story_from_folder` or `synthesize_story`) or write it
    with `create_story`, every claim footnoted `[^N]` to its `cite_id`, byline a declared AI
    persona, `publish` off.
-4. Show the full draft with its source list, dry run the publish, and on a yes publish it. Ask
-   whether it should lead (section/position via the template or the person's console if no tool
-   sets it).
+4. Show the full draft with its source list, dry run the publish (`dry_run: true` runs the
+   grounding check), verify citations and `fetch_receipt`s with `get_proof {id}`, and on a yes
+   publish it. Ask whether it should lead (section/position via the template or the person's
+   console if no tool sets it).
 
 ### A piece written by the person (or another writer on the masthead)
 The assistant helps; the words are the person's. Help them draft, tighten, headline, and check

@@ -30,9 +30,10 @@ nothing yet.
 4. If the paper exists, note what is already set up (`get_config`, `list_shelves`,
    `list_personas`, `list_feeds`, `list_stories`). Do not redo what is there; offer to improve
    it instead.
-5. Read `get_terms`. If the paper has not signed the harness agreement, no write runs: give the
-   person the `ask_owner` sentence and link as the house rules say, and wait. They sign it,
-   never the assistant.
+5. Read `get_terms`. If the harness agreement has not been signed for the account or paper, no
+   write runs: give the person the `ask_owner` sentence and link as the house rules say, and wait.
+   Signing once for their account covers every paper they administer; they sign it, never the
+   assistant.
 6. Read `get_plan` so the proposal stays within the plan's caps (sections, articles per day).
 
 ## Step 2: Understand the paper
@@ -68,11 +69,13 @@ Draft the whole setup as one change set for approval, each part as `before → a
     sections that run on the line need an AI writer, and people file into any section by hand.
   - If the person has their own notes, drafts, or archive, plan to file them as sources so AI
     pieces are written from what they want.
-- **Sources:** feeds (`add_feed`) and public pages (`push_source`) that cover the lane. Each
-  feed on a site the paper has never read waits for the person's press on the paper's desk: say
-  so in the change set. Find candidate sources with `search` and web search, and list each with
-  why it fits. From a website, include the site's own feed if it has one, and the person's own
-  documents if they offer them (`push_source` with `text` or `file_b64`).
+- **Sources:** feeds (`add_feed`) and public URLs (`push_source {url, agree: true}` or
+  `push_sources`) that cover the lane. Always submit public URLs so Newsroom Floor fetches the page
+  and signs its `fetch_receipt`. Each feed on a site the paper has never read waits for the person's
+  press on the paper's desk: say so in the change set. Find candidate sources with `search` and web
+  search, and list each with why it fits. From a website, include the site's own feed if it has
+  one, and the person's own documents (`push_source` with `text` or `file_b64` when not on a public
+  URL, or only if URL fetch fails first).
 - **Look:** offer a template from `get_template` (with `try_urls` to preview). A banner and
   pictures are made in the console. Note anything that costs credits.
 

@@ -27,22 +27,44 @@ Signal Desk, audience/moderation, media/video, money/payouts, and developer/SDK 
 
 ## Install
 
+### 1. One-line install (Antigravity CLI & App)
+```bash
+agy plugin install https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin
+```
+Plugins installed with `agy plugin install` sync automatically to the Antigravity App's
+**Customizations > Installed** tab.
+
+### 2. App-only manual folder install
+If `agy` is not on your `PATH`, clone directly into your global plugins folder (or `.agents/plugins/newsroom-floor` in a single workspace):
+```bash
+git clone https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin.git ~/.gemini/config/plugins/newsroom-floor
+```
+
+### 3. Zero-install MCP-only option
+If you only want the raw MCP tools without skills or managing-editor guardrails, add this to `mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "newsroom-floor": {
+      "url": "https://newsroomfloor.com/mcp"
+    }
+  }
+}
+```
+
 ### From the Antigravity Plugin Marketplace (once published)
 ```bash
 agy plugin install newsroom-floor@antigravity-plugins-partners
 ```
 
-### From GitHub or a Local Clone
-```bash
-agy plugin install https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin
-# or clone via SSH and install locally:
-git clone git@github.com:DRM3Labs-OSS/newsroomfloor-antigravity-plugin.git
-agy plugin install ./newsroomfloor-antigravity-plugin
-```
+## Connect & Use
 
-After installing, sign in with your Newsroom Floor account when prompted by the OAuth flow for
-the `newsroom-floor` MCP server (`https://newsroomfloor.com/mcp`). The plugin stores no API
-keys, passwords, or papers of its own.
+1. In the Antigravity App, open **Customizations > Installed**, expand **Newsroom Floor** (`newsroom-floor`), and click **Sign in** (or trigger any Newsroom Floor prompt to open OAuth sign-in in your browser).
+2. Approve all your papers or pick specific ones on Newsroom Floor, then sign the paper's agent agreement when prompted. The plugin stores no API keys, passwords, or papers of its own.
+3. Start working immediately:
+   - Click any **starter prompt chip** on the plugin detail view,
+   - Type a slash skill such as `/nrf-start`, `/nrf-brief`, `/nrf-desk`, `/nrf-review`, `/nrf-daily`, `/nrf-dashboard`, `/nrf-signal-desk`, or `/nrf-sdk`, or
+   - Ask in plain English (*"Run nrf_cockpit and show me today's managing editor briefing"*).
 
 ---
 
@@ -108,8 +130,8 @@ cross-assistant template repo `DRM3Labs/newsroomfloor-agent-plugin`).
    agy plugin validate --strict .
    ```
 2. Push this standalone plugin directory to `https://github.com/DRM3Labs-OSS/newsroomfloor-antigravity-plugin`.
-3. Submit the repository URL through the Google Antigravity Marketplace Partner Intake Form
-   (`https://antigravity.google/docs/plugins`).
+3. Submit the repository URL through the [Antigravity Marketplace partner intake form](https://forms.gle/2EX5RFYPoJe1UgxR9)
+   (`https://antigravity.google/docs/build-plugins`).
 4. Once published under `antigravity-plugins-partners`, deep-link the listing at:
    - `antigravity://plugin/newsroom-floor?marketplace=antigravity-plugins-partners`
    - `antigravity://customizations/marketplaces/antigravity-plugins-partners/plugins/newsroom-floor`

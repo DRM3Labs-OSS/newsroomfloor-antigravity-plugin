@@ -67,7 +67,7 @@ exact records from the tool's answer and does not ask for access to their domain
 | `nrf_cockpit` | Read-only self-check: paper, tier, what this sign-in may do, `publishing.mode`, `publishing.floors`. Call first. |
 | `list_papers` | Every paper the sign-in covers, each with `role` (`admin`, `approver`, `editor`, or `writer`), `writes` and `address`, and `access_ends`: the day the sign-in stops working (null: no end). Pass `paper` on the other tools when it covers more than one. |
 | `papers_at_a_glance` | Every paper the person runs, one row each, most pressing first. |
-| `get_terms` / `accept_terms` | Read the harness agreement / hand the person the page where they sign it. Over the connector every write is refused until a person signs it on the paper's Agents page; the assistant never signs it. |
+| `get_terms` / `accept_terms` | Read the harness agreement / hand the person the page where they sign it. Over the connector every write is refused until a person signs it (once for their account, or on the paper's Agents page); the assistant never signs it. |
 | `get_plan` | Plan and caps (properties, topics, articles a day). |
 | `get_credits {detail?}` | The person's credit `balance`, `spent_today`, `spent_30d`, and what this paper spent: today's figures and the 30 days' totals; `detail: "full"` adds each of the last 30 days. A null `balance` comes with a `message` that says why. |
 | `search_help {q}` | Search Newsroom Floor's help desk for product questions. Use it instead of describing menus from memory. |
@@ -129,7 +129,8 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 | `search_record` | Search the paper's News library alone. 1 credit a search; `search` is the one to reach for first. |
 | `search {q, web?}` | Library first, then the web. Costs 1 credit a search, and 1 more with the web. |
 | `add_web_result {url, token, save?, label?}` W | File a web hit as a source (returns ids usable in `cite_ids`). |
-| `push_source {url \| text \| file_b64, agree}` W | File a public URL or the person's own text or file as a source. `agree` confirms the person has the right to file it. The answer gives the price first. |
+| `push_source {url \| text \| file_b64, agree}` W | Submit a public URL (always try `url` first so the desk fetches it and attaches a signed `fetch_receipt`) or, when URL fetch fails or the person files their own material, `text` or `file_b64` + `name`. `agree` confirms the right to file it. Answers price first. |
+| `push_sources {items, agree}` W | Submit multiple URLs or operator-held sources in one batch; Newsroom Floor fetches each URL and signs its `fetch_receipt`. Each item spends credits (~1 credit a page). |
 | `list_folders`, `read_folder {folder_id, q?}` | Fact folders and their facts (ids for `cite_ids`). |
 | `create_folder` W, `add_to_folder` W | Make a folder; put one fact in it. |
 | `list_feeds`, `add_feed {url}` W | The paper's own feeds. A feed on a site the paper has never read waits for a person's press. |
@@ -138,20 +139,25 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 
 | Tool | What it does |
 |---|---|
-| `list_story_leads {include_covered?}` | Free. Drafts and leads with `need` (`write`, `deepen`, `publish`, `second_source`, `stuck`, `later`, `drafted`), `nothing_to_do`, `say`, `write_limit`, `deepen_limit`. |
-| `list_stories {state?, section?, limit?}` | Stories on air, newest first. `state: "draft"` lists drafts waiting; `"held"` the ones held, with why. |
+| `list_story_leads {q?, include_covered?, include_duplicates?, sort?}` | Free. Drafts (with `cluster_id`, `cluster_size`), `updates`, `leads` (with `independent_outlets`, `recency`, `duplicate_of_live`, `lead_score`), `nothing_to_do`, `write_limit`, `deepen_limit`. `q` searches across leads, drafts, updates, and `matching_stories`. |
+| `list_stories {state?, section?, q?, sort?, fields?, stats?, ...}` | Triage list with `words`, `sentences`, `independent_sources`, `signed`, `held_by`, and draft `cluster_id`/`cluster_size` per row, filters (`state`, `held_by`, `min_words`, `max_words`, `min_sources`, `signed`, `q`), sorts, `fields`, and aggregate `stats: true`. |
 | `list_stops {day?}` | What did not reach the air on one UTC day and why. |
 | `list_held_stories {page?}` | Stories held because only one outlet carries them, ten a page: `count` is the whole list, `page` reads the next. |
-| `get_story {id}` | One story in full. The "before" for every edit diff. |
-| `get_proof {id}` | The signed receipt. |
+| `get_story {id}` | One story in full (accepts full id or unambiguous prefix). The "before" for every edit diff. |
+| `get_proof {id}` | Signed provenance receipt, citations, and attached `fetch_receipt`s (accepts full id or unambiguous prefix). |
 | `write_story {subject, persona?, section?}` W | The paper writes a draft from its record, through its writer and fact check, on the person's credits. With no `section` it files under the paper's default section. A thin record answers `thin: true` and writes nothing. |
 | `deepen_story {id, words?}` W | Rewrite a draft from the record to a target length, on the person's credits. |
+| `update_story {id}` W | Draft an update of an on-air piece when `list_story_leads` lists new facts under `updates`. |
 | `story_from_folder {folder_id, persona, section}` W | Draft from a fact folder. |
 | `synthesize_story {subject}` W | One thesis feature, on the person's credits. Good for a researched lead. |
 | `create_story {headline, prose, dek, section, kind, persona, cite_ids, lang, publish}` W | Originate a piece the assistant has written, on cited facts. Leave `publish` off. |
-| `edit_story {id, prose?, headline?, dek?, cite_ids?, publish?}` W | Rewrite a draft. Without `publish: true` it stays a draft for review. |
-| `publish_story {id, dry_run?}` W | Publish. `dry_run: true` runs the checks and writes nothing: `would_publish`, `blocked_by`, `goes_to`. |
+| `edit_story {id, prose?, headline?, dek?, cite_ids?, dry_run?, publish?}` W | Rewrite a draft (auto-renumbers footnotes to reading order). `dry_run: true` runs full publish and grounding checks without writing. |
+| `renumber_story {id \| ids}` W | Re-file live pieces so footnotes run in reading order and drop uncited sources. |
+| `publish_story {id, dry_run?}` W | Publish (accepts short id prefix). `dry_run: true` runs the grounding/fact check and floor gates without writing: `would_publish`, `blocked_by`, `goes_to`. |
 | `approve_stories` W | Approve waiting drafts (only if this sign-in has the sign-off right; otherwise `ask_owner`). |
+| `reject_draft {id \| ids \| filter, dry_run?, reason?}` W | Remove non-live drafts or off-air pieces (supports `filter` batch cleanup with `dry_run`). |
+| `archive_draft {id \| ids \| filter, dry_run?, reason?}` W | Bank stale-but-true drafts/off-air pieces as `'archived'` (supports `filter` batch cleanup with `dry_run`). |
+| `merge_stories {base, absorb, reason?, dry_run?}` W | Fold cited facts from 1 to 25 sibling drafts or off-air pieces (`absorb`, e.g. sharing a `cluster_id`) into `base` without shifting `base`'s footnotes, archiving the absorbed drafts. Always dry run first. |
 | `unpublish_story {id, reason?}` W | Take one story off air. |
 | `offline_by_filter {filter, reason, dry_run}` W | Take many off air. Always dry run first; the call without `dry_run` waits for a person's press. |
 | `tag_story {id, tags}` W | Replace tags. |

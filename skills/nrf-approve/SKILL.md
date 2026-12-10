@@ -24,9 +24,10 @@ before-and-after.
 3. Show a diff of headline, dek, and body: a short unified diff in a code block with `-` and `+`
    lines, or for long pieces, the changed paragraphs side by side. List any `cite_ids` added or
    removed and what each source is.
-4. If the piece would go on air, run `publish_story {id, dry_run: true}` and report
-   `would_publish`, `blocked_by`, and `goes_to` in plain words ("goes to your approval queue",
-   "blocked: needs a second source").
+4. If the piece would go on air, run `publish_story {id, dry_run: true}` (or
+   `edit_story {..., dry_run: true}`) and report `would_publish`, `blocked_by`, grounding checks,
+   and `goes_to` in plain words ("goes to your approval queue", "blocked: needs a second source").
+   Verify sources and `fetch_receipt`s with `get_proof {id}`.
 
 ### New pieces
 Show headline, dek, byline (the persona, labeled as an AI persona), section, the sources it
@@ -38,10 +39,12 @@ from. New drafts do not go on air; say so.
 2. Show each changed field as `field: before → after`. For long text fields (prompts, bios) show
    a diff.
 3. Use the tool's dry run where it has one (`switch_template`, `offline_by_filter`,
-   `publish_story`, `edit_my_story`) and report what it says. For a template, offer the
-   `try_urls` from `get_template` so the person can see it live without saving.
+   `publish_story`, `merge_stories`, `reject_draft`, `archive_draft`, `edit_my_story`) and report
+   what it says. For a template, offer the `try_urls` from `get_template` so the person can see it
+   live without saving.
 4. Say plainly if a change spends credits (`buy: true`, `write_story`, `synthesize_story`,
-   `deepen_story`, `run_line`, `ask_template_change`) or makes the paper public.
+   `deepen_story`, `update_story`, `run_line`, `push_source`, `push_sources`,
+   `ask_template_change`) or makes the paper public.
 5. Say which changes will wait for the person's own press on the paper's desk after the call (a
    change to the writer's orders or to how the paper is checked, a feed on a site the paper
    has never read, making the paper public, a takedown of many pieces). After the call, give
