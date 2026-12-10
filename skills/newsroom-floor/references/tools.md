@@ -126,14 +126,16 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 
 | Tool | What it does |
 |---|---|
-| `search_record` | Search the paper's News library alone. 1 credit a search; `search` is the one to reach for first. |
-| `search {q, web?}` | Library first, then the web. Costs 1 credit a search, and 1 more with the web. |
-| `add_web_result {url, token, save?, label?}` W | File a web hit as a source (returns ids usable in `cite_ids`). |
-| `push_source {url \| text \| file_b64, agree}` W | Submit a public URL (always try `url` first so the desk fetches it and attaches a signed `fetch_receipt`) or, when URL fetch fails or the person files their own material, `text` or `file_b64` + `name`. `agree` confirms the right to file it. Answers price first. |
-| `push_sources {items, agree}` W | Submit multiple URLs or operator-held sources in one batch; Newsroom Floor fetches each URL and signs its `fetch_receipt`. Each item spends credits (~1 credit a page). |
-| `list_folders`, `read_folder {folder_id, q?}` | Fact folders and their facts (ids for `cite_ids`). |
-| `create_folder` W, `add_to_folder` W | Make a folder; put one fact in it. |
-| `list_feeds`, `add_feed {url}` W | The paper's own feeds. A feed on a site the paper has never read waits for a person's press. |
+| `search_record` | Search the News library (shared ingested news coverage). 1 credit a search; `search` is the one to reach for first. |
+| `search {q, web?}` | News library first (folders first, then ingested record), then the web. Costs 1 credit a search, and 1 more with the web. |
+| `add_web_result {url, token, save?, label?}` W | Probe & crawl a readable or unchecked web hit into the `"Added from the web"` Fact Folder (`done: forged` with `cite_ids`). Policy-blocked (`not_read`) hosts or `save: true` store a non-citable bookmark (`done: link_saved`). |
+| `push_source {url \| text \| file_b64, agree}` W | Distill a public URL (`link`), pasted/uploaded document (`document`), or refused-URL capture (`attested`) into a **Fact Folder** for immediate `cite_ids`. Answers price first; key pushes land `unreviewed`. |
+| `push_sources {items, agree}` W | Batch Fact Forge push into a **Fact Folder**; fetches each URL and signs `fetch_receipt` (~1 credit/page). |
+| `file_report {statement, source, witness_class, ...}` W | File a signed first-party **Witness Report** (`drm3.report-attestation/1`) into a **Fact Folder** (`202 staged` for agents/MCP → `/desk/pending/{id}`). Single-source only; excluded from two-source corroboration math. |
+| `list_folders`, `read_folder {folder_id, q?}` | Fact Folders and their kept/attested/pushed facts (`cite_ids`). |
+| `create_folder` W, `add_to_folder` W | Make a Fact Folder; keep one fact from the News library in it. |
+| `list_feeds`, `add_feed {url}` W | Add an RSS/Atom feed or XML sitemap to the **DRM3 feed catalog** (6h polling into the News library; no immediate `cite_id`). A new host stages `202` for admin approval. |
+| `watch_page`, `follow_publication` W | Track diffs (`watched_pages`) or show a 30-day headline widget (`followed_publications`). Strictly display-only and **never citable** without `push_source`. |
 
 ## Stories
 
@@ -163,19 +165,9 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 | `tag_story {id, tags}` W | Replace tags. |
 | `run_line` W, `get_line_run {run}` | Run the paper's line; read how the run went. |
 
-## Changes that wait for a person
+## Approval of agent operations (changes that wait for a person)
 
-Four writes do not run when the assistant calls them: `offline_by_filter` without `dry_run`, a
-`set_config` that changes one of the sensitive fields named above, `add_feed` on a site the
-paper has never read, and `set_public` making the paper public. Each answers `staged: true`
-with the change's `id`, `status: "waiting"`, what it would do, and an `ask_owner` sentence and
-link. Give the person the sentence and the link, and wait. An admin of the paper sees the
-change on the paper's desk, with what would change and who asked, and presses Approve or
-Refuse. Approve runs the change once, as that person, with every check run again. Do not send
-the call again: while it waits, the same call answers the same change. When the person says
-they pressed, read the paper back (`get_config`, `list_feeds`, `list_stories`) to confirm it
-ran. A change the person refused in the last day answers `change_refused`: ask the person
-before sending it again. A change no one answers lapses after a week.
+Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `edit_story` videos, `set_youtube`, `upload_youtube`, `send_reader_offer`, `offer_to_carry`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
 
 ## Console-only actions and full endpoint discovery
 

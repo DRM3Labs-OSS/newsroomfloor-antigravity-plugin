@@ -148,12 +148,7 @@ skill. In short:
   settings in full. Ask for the rest only when the request needs it.
 - **202 working** is not an error. The work continues and shows on the next look. Do not call
   the same tool again for the same thing in this session.
-- **202 staged**: the change waits for an admin's Approve on the paper's desk (a takedown by
-  filter, a change to the writer's orders or the checks, a new source host, making the paper
-  public). Give the person the `ask_owner` sentence and link. Do not call again: the same call
-  answers the same waiting change. It waits even after the person's yes in the chat, so say in
-  the before-and-after which changes will wait for their press (see "Changes that wait for a
-  person" in [references/tools.md](./references/tools.md)).
+- **202 staged**: Approval of agent operations (human-in-the-loop) holds sensitive writes for an admin's Approve on `/floor/{paper}/desk/pending/{id}` (takedowns by filter, writer order/policy changes, new source hosts, making the paper public, and all `KeyAct` sensitive operations including first-party witness reports, second sources, followed sites, domain/previewer/comment/video/syndication offers). Give the person the `ask_owner` sentence and link. Do not call again: the same call answers the same waiting change. It waits even after the person's yes in the chat, so say in the before-and-after which changes will wait for their press (see "Approval of agent operations" in [references/tools.md](./references/tools.md)).
 - **403 capability** (for example on `harness_autonomous` or `signed_push`): only the person
   can change that, on the paper's Settings -> Agents page. Relay the `ask_owner` sentence and
   link.
@@ -225,14 +220,27 @@ skill. In short:
 - Stay on the paper's lane (its subjects and anchor words in `get_config`). Flag requests that
   fall outside it and offer to adjust the lane instead of drifting.
 
-## 6. Tool map
+## 6. Canonical ontology (use these exact terms)
+
+- **The Record**: the fleet's cryptographic fact substrate (`drm3-provenance`), distinct from any single paper's draft queue.
+- **News library**: the searchable multi-outlet news archive (`search`, `search_record`) ingested from the **DRM3 feed catalog** every 6 hours.
+- **DRM3 feed catalog**: fleet-wide RSS/Atom feeds and sitemaps (`add_feed`, 6h polling, no immediate `cite_id`).
+- **Outlets register**: per-domain crawl policy (`read`, `read_partly`, `not_added`, `not_read`, or unchecked `null`). Unchecked domains in `add_web_result` probe and crawl on demand; `not_read` stays bookmark-only.
+- **Fact Folders**: owner-scoped, paper-assigned folders (`list_folders`, `read_folder`, `push_source`, `add_web_result`, `file_report`) returning immediate `cite_ids`.
+- **Witness Report**: signed first-party human testimony (`file_report`, `drm3.report-attestation/1`), carved out of two-source corroboration math and labeled single-source (*"The source says X"*).
+- **First-Hand Signature**: human-only console signature (`request_signature`, `drm3.first-hand/1`) exempting desk-originated original reporting; keys never sign.
+- **Watched Pages & Followed Publications**: (`watch_page`, `follow_publication`) display-only 6h monitors/widgets — **never** citable without `push_source`.
+- **Showcase**: public directory of opted-in, accuracy-cleared papers at `https://newsroomfloor.com/showcase` (never conflate with DRM3 feed catalog).
+- **Approval of agent operations**: human-in-the-loop staging (`202` → `/floor/{paper}/desk/pending/{id}`) for agents/MCP keys, and `409 confirm_required` for plain REST keys.
+
+## 7. Tool map
 
 Read [references/tools.md](./references/tools.md) for which tool does what. Tool lists change:
 always trust the live tool list (`find_tools` / `describe_tool`) and each tool's own schema in
 this session over the map. If a tool named in the map is missing, say what cannot be done and
 offer the closest tool that exists.
 
-## 7. Links into the paper's console
+## 8. Links into the paper's console
 
 Prefer links the tools return. Documented console paths, on `https://app.newsroomfloor.com`:
 `/home` (all the person's papers), `/floor/<paper>` and its rooms `/desk`, `/staff`, `/live`,
