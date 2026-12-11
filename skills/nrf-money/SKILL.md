@@ -45,6 +45,19 @@ or bank.
   returned to the agent, and no agent can complete Stripe verification). Poll `payout_status`
   until cash reads ready.
 
+## 3b. Paid appointments, Direct Charges & refunds (`refund_booking`)
+
+- Once Stripe payouts are ready (`payout_status` active with Express charges and payouts enabled),
+  set `schedule.price_cents` (>= 100), `currency` (`"usd" | "eur" | "gbp"`), `pay_kind`
+  (`"full" | "deposit"`), and `policy` (`"24h" | "flexible" | "non_refundable" | "custom"`) via
+  `Settings > Contact & Appointments` or `set_config`.
+- Client payments run via Stripe Connect Direct Charges to the operator's Express account, with
+  laddered platform fees (`15%` Solo/Free, `10%` Publisher, `5%` Operator, `3%` Agency).
+- Full or partial refunds reverse the proportional platform fee share and can include a personal
+  note emailed to the client. Over MCP/REST, `refund_booking {id, amount_cents?, cancel?, note?,
+  dry_run: true}` previews refundable balance and fee reversal; un-dry-run refunds return
+  `ask_owner` (Approval of Agent Operations) linking to `Readers > Bookings`.
+
 ## 4. Subscriptions, members' column & pausing spend
 
 - **Members' column:** With `subscription.on` enabled, `set_config {members_column: "<column

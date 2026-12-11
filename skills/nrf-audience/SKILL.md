@@ -11,14 +11,15 @@ description: >
 
 Follow the `newsroom-floor` house rules and the `nrf-approve` skill for every write.
 
-## 1. Reader leads, sections picker, discussion & footer (`set_config` / `list_leads`)
+## 1. Reader leads, appointments, client intake, sections picker, discussion & footer
 
-- **Contact form & leads:** Configure `lead_capture` (`on`, custom `reasons` up to 5 `{label,
-  label_es?, label_zh?, slug?}`) in `set_config`. Read leads with `list_leads {reason?}`.
-- **Reader section picker ("My front page"):** Set `reader_sections: true` in `set_config` so
-  signed-in readers can filter their front page.
-- **Discussion link:** `set_config {discussion: {url, label?}}` places a link under stories
-  and columns (`null` removes it).
+- **Contact form & leads:** Configure `lead_capture` (`on`, `kind: "form"`, custom `reasons` up to 5 `{label, label_es?, label_zh?, slug?}`) in `set_config`. Read leads with `list_leads {reason?}`.
+- **Appointments, client intake & team calendars:** Set `lead_capture.kind: "schedule"` with `schedule: {title, minutes, hours, notice_hours, days_ahead, place, place_kind, hide_place, discreet, intake}`.
+  - Collect up to 5 intake questions (`id`, `label`, `kind`: `short | long | choice | phone | checkbox`, `required`, optional `options`, `label_es`, `label_zh`).
+  - Keep `discreet: true` (default `Discreet Mode`) for coaching, therapy, and legal consults so intake answers are omitted from calendar events, `.ics` files, and notification emails; remind operators that intake is not a HIPAA BAA workspace.
+  - Connect Google or Microsoft Calendar in the browser (`Your calendars`), then attach a primary booking calendar (`set_calendar {id, role: "primary"}`), add extra team busy-check calendars (`set_calendar {id, role: "busy"}`), or remove one (`role: "remove"`). Read bookings and cancel with `list_bookings {scope?}` and `cancel_booking {id}`.
+- **Reader section picker ("My front page"):** Set `reader_sections: true` in `set_config` so signed-in readers can filter their front page.
+- **Discussion link:** `set_config {discussion: {url, label?}}` places a link under stories and columns (`null` removes it).
 - **Multilingual footer:** `set_config {footer: {tagline, columns, address, es?, zh?}}`.
 
 ## 2. Pre-launch previewers (`list_previewers` / `add_previewer` / `remove_previewer`)

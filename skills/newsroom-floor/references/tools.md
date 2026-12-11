@@ -168,7 +168,7 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 
 ## Approval of agent operations (changes that wait for a person)
 
-Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `edit_story` videos, `set_youtube`, `upload_youtube`, `send_reader_offer`, `offer_to_carry`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
+Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `edit_story` videos, `set_youtube`, `upload_youtube`, `send_reader_offer`, `offer_to_carry`, `refund_booking`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
 
 ## Console-only actions and full endpoint discovery
 
@@ -180,7 +180,8 @@ core editorial desk:
   `signal_build_status`, `signal_access`, `invite_reader`, `remove_reader`, `send_test_mail`,
   `digest_subscribers`, `send_digest`, `desk_analytics`, `ask_desk`, `brief_watchlist`,
   `summarize_signal`.
-- `nrf-audience`: `list_leads`, `list_previewers`, `add_previewer`, `remove_previewer`,
+- `nrf-audience`: `list_leads`, `list_bookings`, `cancel_booking`, `list_calendars`, `set_calendar`,
+  `list_previewers`, `add_previewer`, `remove_previewer`,
   `get_channels`, `set_channel`, `post_to_channel`, `get_comments_config`, `set_comments_mode`,
   `comment_queue`, `moderate_comment`, `lock_story_comments`, `mute_commenter`,
   `unmute_commenter`, `rule_story_report`, `list_market`, `carry_offer`, `carry_now`,
@@ -191,7 +192,7 @@ core editorial desk:
   `describe_show`, `save_show`, `build_show`, `get_show`, `retake_show`, `publish_show`,
   `get_youtube`, `set_youtube`, `upload_youtube`.
 - `nrf-money`: `get_pnl`, `get_house_pnl`, `get_credits`, `earnings`, `payments`,
-  `payout_status`, `set_payout`, `start_cash_payout`, `set_paper_state`.
+  `payout_status`, `set_payout`, `start_cash_payout`, `refund_booking`, `set_paper_state`.
 
 Always check `find_tools` before assuming a tool is absent. Actions reserved to the owner in
 the console (`https://app.newsroomfloor.com`) — such as Stripe bank/ID onboarding, seat
