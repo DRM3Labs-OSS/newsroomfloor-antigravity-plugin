@@ -126,6 +126,12 @@ Use the matching tools from the map (or `find_tools`); always read first, show
 `field: before → after`, and use dry runs and `try_urls` for the look. For a plain-language
 look request, call `ask_template_change` and show its proposal before `apply_template_change`.
 
+### The living daily digest and Picture of the Day
+Read the current configuration and live edition with `get_daily_digest` (free), show
+`before → after` (`set_daily_digest {..., dry_run: true}` first), apply on approval, and call
+`rebuild_daily_digest` when the operator asks to refresh today's 3-5 paragraph edition
+immediately. Console configuration page: `https://app.newsroomfloor.com/floor/<paper>/settings/digest`.
+
 ### Take something down
 `get_story`, show what goes off air and why, agree a reason, then `unpublish_story`; for many,
 `offline_by_filter` with `dry_run: true` first. The call without the dry run waits for the
