@@ -2,9 +2,9 @@
 name: nrf-audience
 description: >
   Use this skill when the user asks to grow readers, set up a contact form or read leads,
-  invite pre-launch previewers, connect X social channels, moderate comments or story reports,
-  syndicate stories over the wire, set up columnist/section feeds, edit footer/discussion links,
-  or index a Newsroom Floor paper in Google and Bing.
+  invite pre-launch previewers, connect X, Instagram, or Facebook Page channels, moderate
+  comments or story reports, syndicate stories over the wire, set up columnist/section feeds,
+  edit footer/discussion links, or index a Newsroom Floor paper in Google and Bing.
 ---
 
 # Audience, Distribution, Moderation & Search Indexing
@@ -28,18 +28,25 @@ Follow the `newsroom-floor` house rules and the `nrf-approve` skill for every wr
 - Requires an admin grant with `pii_read`. Adding an email sends a 30-day single-use link;
   giving someone a real seat removes them from previewers.
 
-## 3. X channels & daily social posts (`get_channels` / `set_channel` / `post_to_channel`)
+## 3. X channels & daily social posts (X, Instagram, Facebook Pages) (`get_channels` / `set_channel` / `post_to_channel`)
 
 - Owners connect X accounts in the browser via `connect_url` from `get_channels` (never ask for
   X credentials or developer keys).
-- Enable a channel with `set_channel {account_id, enabled, stories: "all" | "chosen",
+- **Daily Instagram & Facebook Page posting (browser):** Paper admins connect an Instagram
+  Business or Creator account and one or more Facebook Pages at `https://drm3.network/account#connections`
+  or directly from `https://app.newsroomfloor.com/floor/<paper>/settings/social` (`#instagram`
+  and `#facebook`). Each network supports daily lead-story image posts, daily video edition posts
+  (Instagram Reels / Facebook Page videos), multi-Page selection on Facebook, **Test without posting**,
+  and immediate **Post today's news now** / **Post today's video now**.
+- Enable a per-story X channel with `set_channel {account_id, enabled, stories: "all" | "chosen",
   daily_max?, picture?, timing?: "publish" | "spread", spread_from?, spread_to?, template?,
   hashtags?, also_daily_post?}`.
 - **Cost & dry run:** Each X story post costs 20 credits (charged to owner/key-maker from
   bought credits). Always confirm cost and test `post_to_channel {id, story_id, dry_run: true}`
   before posting.
-- Customize daily news/video X post wording via `set_config {x_news_text, x_cast_text}` using
-  `{headline}`, `{paper}`, `{date}`, `{length}` (kept under 130 chars before the link).
+- Customize daily news/video caption wording for X, Instagram, and Facebook via `set_config
+  {x_news_text, x_cast_text}` using `{headline}`, `{paper}`, `{date}`, `{length}` (kept under
+  130 chars before the link).
 
 ## 4. Comments & story reports (`get_comments_config` / `comment_queue` / `moderate_comment`)
 
@@ -73,5 +80,5 @@ Follow the `newsroom-floor` house rules and the `nrf-approve` skill for every wr
 - Remind the owner to verify in Google Search Console and submit `https://<host>/sitemap.xml`
   and `https://<host>/news-sitemap.xml`.
 - Setting `listed: true` (with a `description`) adds the paper to Newsroom Floor's public
-  catalog as a day-one inbound link; Bing/Yandex/Seznam/Naver receive IndexNow pings when
-  `indexnow` is enabled (default).
+  Showcase (`/showcase`) as a day-one inbound link; Bing/Yandex/Seznam/Naver receive IndexNow pings
+  when `indexnow` is enabled (default).
