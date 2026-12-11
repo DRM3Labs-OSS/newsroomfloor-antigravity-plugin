@@ -127,15 +127,15 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 
 | Tool | What it does |
 |---|---|
-| `search_record` | Search the News library (shared ingested news coverage). 1 credit a search; `search` is the one to reach for first. |
-| `search {q, web?}` | News library first (folders first, then ingested record), then the web. Costs 1 credit a search, and 1 more with the web. |
+| `search_record` | Search the last few days of the shared record (the News library without this paper's folders). 1 credit a search; `search` is the one to reach for first. |
+| `search {q, web?}` | News library first (this paper's folders, then the shared record), then the web. Costs 1 credit a search, and 1 more with the web. |
 | `add_web_result {url, token, save?, label?}` W | Probe & crawl a readable or unchecked web hit into the `"Added from the web"` Fact Folder (`done: forged` with `cite_ids`). Policy-blocked (`not_read`) hosts or `save: true` store a non-citable bookmark (`done: link_saved`). |
 | `push_source {url \| text \| file_b64, agree}` W | Distill a public URL (`link`), pasted/uploaded document (`document`), or refused-URL capture (`attested`) into a **Fact Folder** for immediate `cite_ids`. Answers price first; key pushes land `unreviewed`. |
 | `push_sources {items, agree}` W | Batch Fact Forge push into a **Fact Folder**; fetches each URL and signs `fetch_receipt` (~1 credit/page). |
-| `file_report {statement, source, witness_class, ...}` W | File a signed first-party **Witness Report** (`drm3.report-attestation/1`) into a **Fact Folder** (`202 staged` for agents/MCP → `/desk/pending/{id}`). Single-source only; excluded from two-source corroboration math. |
+| `file_report {statement, source, witness_class, ...}` W | File a signed first-party **Witness Report** (`drm3.report-attestation/1`) into a **Fact Folder** (`202 staged` for agents/MCP → `/desk/pending/{id}`). One person's word: write it as their statement, never as a second independent source. |
 | `list_folders`, `read_folder {folder_id, q?}` | Fact Folders and their kept/attested/pushed facts (`cite_ids`). |
 | `create_folder` W, `add_to_folder` W | Make a Fact Folder; keep one fact from the News library in it. |
-| `list_feeds`, `add_feed {url}` W | Add an RSS/Atom feed or XML sitemap to the **DRM3 feed catalog** (6h polling into the News library; no immediate `cite_id`). A new host stages `202` for admin approval. |
+| `list_feeds`, `add_feed {url}` W | Add an RSS/Atom feed or XML sitemap as this paper's own (read within minutes, then every 6 hours; only this paper reads it; no immediate `cite_id`; first items citable in about an hour). A new host stages `202` for admin approval. |
 | `watch_page`, `follow_publication` W | Track diffs (`watched_pages`) or show a 30-day headline widget (`followed_publications`). Strictly display-only and **never citable** without `push_source`. |
 
 ## Stories

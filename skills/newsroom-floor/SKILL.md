@@ -148,7 +148,7 @@ skill. In short:
   settings in full. Ask for the rest only when the request needs it.
 - **202 working** is not an error. The work continues and shows on the next look. Do not call
   the same tool again for the same thing in this session.
-- **202 staged**: Approval of agent operations (human-in-the-loop) holds sensitive writes for an admin's Approve on `/floor/{paper}/desk/pending/{id}` (takedowns by filter, writer order/policy changes, new source hosts, making the paper public, and all `KeyAct` sensitive operations including first-party witness reports, second sources, followed sites, domain/previewer/comment/video/syndication offers). Give the person the `ask_owner` sentence and link. Do not call again: the same call answers the same waiting change. It waits even after the person's yes in the chat, so say in the before-and-after which changes will wait for their press (see "Approval of agent operations" in [references/tools.md](./references/tools.md)).
+- **202 staged**: Approval of agent operations (human-in-the-loop) holds sensitive writes for an admin's Approve on `/floor/{paper}/desk/pending/{id}` (takedowns by filter, writer order/policy changes, new source hosts, making the paper public, and all `KeyAct` sensitive operations including first-party witness reports, second sources, followed sites, domain/previewer/comment/video). Give the person the `ask_owner` sentence and link. Do not call again: the same call answers the same waiting change. It waits even after the person's yes in the chat, so say in the before-and-after which changes will wait for their press (see "Approval of agent operations" in [references/tools.md](./references/tools.md)).
 - **403 capability** (for example on `harness_autonomous` or `signed_push`): only the person
   can change that, on the paper's Settings -> Agents page. Relay the `ask_owner` sentence and
   link.
@@ -222,16 +222,17 @@ skill. In short:
 
 ## 6. Canonical ontology (use these exact terms)
 
-- **The Record**: the fleet's cryptographic fact substrate (`drm3-provenance`), distinct from any single paper's draft queue.
-- **News library**: the searchable multi-outlet news archive (`search`, `search_record`) ingested from the **DRM3 feed catalog** every 6 hours.
-- **DRM3 feed catalog**: fleet-wide RSS/Atom feeds and sitemaps (`add_feed`, 6h polling, no immediate `cite_id`).
-- **Outlets register**: per-domain crawl policy (`read`, `read_partly`, `not_added`, `not_read`, or unchecked `null`). Unchecked domains in `add_web_result` probe and crawl on demand; `not_read` stays bookmark-only.
-- **Fact Folders**: owner-scoped, paper-assigned folders (`list_folders`, `read_folder`, `push_source`, `add_web_result`, `file_report`) returning immediate `cite_ids`.
-- **Witness Report**: signed first-party human testimony (`file_report`, `drm3.report-attestation/1`), carved out of two-source corroboration math and labeled single-source (*"The source says X"*).
-- **First-Hand Signature**: human-only console signature (`request_signature`, `drm3.first-hand/1`) exempting desk-originated original reporting; keys never sign.
-- **Watched Pages & Followed Publications**: (`watch_page`, `follow_publication`) display-only 6h monitors/widgets — **never** citable without `push_source`.
-- **Showcase**: public directory of opted-in, accuracy-cleared papers at `https://newsroomfloor.com/showcase` (never conflate with DRM3 feed catalog).
-- **Approval of agent operations**: human-in-the-loop staging (`202` → `/floor/{paper}/desk/pending/{id}`) for agents/MCP keys, and `409 confirm_required` for plain REST keys.
+- **The Record**: the shared store of signed facts DRM3 draws from the news it reads. Every paper reads it. It is not a paper's folders and not an archive of years.
+- **News library** (*la hemeroteca*): the search (`search`, `search_record`). It reads this paper's folders first, then the last few days of **The Record**. It is a search over the Record, not a second store.
+- **DRM3 feed catalog**: DRM3's own vetted list of feeds and sitemaps. A feed a paper adds with `add_feed` is that paper's own: it is read within minutes, then every 6 hours, returns no `cite_id`, and only that paper reads it. An admin can offer it to DRM3 on the Sources page; only DRM3's reviewer can promote it into the catalog.
+- **Outlets register**: the verdict per outlet (`read`, `read_partly`, `not_added`, `not_read`, or unchecked `null`). An unchecked outlet in `add_web_result` is checked and crawled on demand; `not_read` saves a link only.
+- **Fact Folders**: a paper's own citable material, owned by the account and assigned to papers (`list_folders`, `read_folder`, `push_source`, `add_web_result`, `file_report`). Ids come back at once. Anything a key puts in is unreviewed until a person clears it.
+- **Witness Report**: a signed statement of what a named person said or saw (`file_report`, `drm3.report-attestation/1`). It is one person's word. Write it as that person's statement and never treat it as a second independent source.
+- **First-Hand Signature**: a reporter's signature on their own desk piece (`request_signature`, `drm3.first-hand/1`). Only the person signs, in the console. A key gets a link to pass on.
+- **Showcase**: the public page of papers whose owners chose to be listed, at `https://newsroomfloor.com/showcase`. It is not the DRM3 feed catalog and not a list of every paper.
+- **Approval of agent operations**: a sensitive change asked for by an agent or any MCP key is staged (`202`, `/floor/{paper}/desk/pending/{id}`) until an admin of that paper approves. A plain REST key gets `409 confirm_required` instead. DRM3 does not approve these.
+
+Watched pages and followed publications (`watch_page`, `follow_publication`) and saved links are for display only. They hold no facts and are never citable until the page is pushed with `push_source`.
 
 ## 7. Tool map
 
