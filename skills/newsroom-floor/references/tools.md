@@ -128,7 +128,7 @@ reads included, answers 403 `writer_seat`. A removed writer seat answers 403 `se
 | Tool | What it does |
 |---|---|
 | `search_record` | Search the last few days of the shared record (the News library without this paper's folders). 1 credit a search; `search` is the one to reach for first. |
-| `search {q, web?}` | News library first (this paper's folders, then the shared record), then the web. Costs 1 credit a search, and 1 more with the web. |
+| `search {q, web?}` | News library first (this paper's folders, then the shared record), then the web. Costs 1 credit a search; a web search costs the price the paper's plan sets (`rate.search_credits` in `get_plan`). |
 | `add_web_result {url, token, save?, label?}` W | Probe & crawl a readable or unchecked web hit into the `"Added from the web"` Fact Folder (`done: forged` with `cite_ids`). Policy-blocked (`not_read`) hosts or `save: true` store a non-citable bookmark (`done: link_saved`). |
 | `push_source {url \| text \| file_b64, agree}` W | Distill a public URL (`link`), pasted/uploaded document (`document`), or refused-URL capture (`attested`) into a **Fact Folder** for immediate `cite_ids`. Answers price first; key pushes land `unreviewed`. |
 | `push_sources {items, agree}` W | Batch Fact Forge push into a **Fact Folder**; fetches each URL and signs `fetch_receipt` (~1 credit/page). |

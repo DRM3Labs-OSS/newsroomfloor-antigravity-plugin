@@ -117,7 +117,8 @@ Draw up every change before making it, and show it to the person. Follow the `nr
 skill. In short:
 
 - Reads may be made at any time without asking. Two reads spend credits: `search` (1 credit,
-  and 1 more with the web) and `search_record` (1 credit). Do not call them for a briefing or
+  and a web search the price the paper's plan sets, `rate.search_credits` in `get_plan`) and
+  `search_record` (1 credit). Do not call them for a briefing or
   a review the person did not ask for. A yes to a piece of work covers the reads that cost
   nothing; a paid read is named in the before-and-after, with its price, or asked for on its
   own.

@@ -15,9 +15,10 @@ or bank.
 ## 1. Paper P&L and house books (`get_pnl` / `get_house_pnl`)
 
 - `get_pnl`: Financial statement for one paper (gross reader revenue from subscriptions,
-  passes, and gifts; net revenue after refunds, card fees, and DRM3 share; credit usage at
-  1 credit = $0.01; wallet draw order — granted credits, plan allowance, earned credits,
-  bought credits, card charges; cash cost; net margin; cost per piece).
+  passes, and gifts; net revenue after refunds, card fees, and DRM3 share; credit usage, in
+  credits and never in dollars, since credits are not money; wallet draw order: granted
+  credits, plan allowance, earned credits, bought credits, card charges; cash cost; net margin;
+  cost per piece).
 - `get_house_pnl`: Rolled-up P&L across every paper the signed-in person administers.
 
 ## 2. Credit balance & pacing (`get_credits`)
