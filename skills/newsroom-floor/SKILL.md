@@ -22,7 +22,11 @@ connector and not to share it. (For local developer scripts or `@drm3/sdk` workf
 `nrf-sdk` skill.)
 
 This plugin is a template. It holds no paper, writer, section, or account of its own. Everything
-about a paper comes from the MCP tools at run time.
+about a paper comes from the MCP tools at run time. When your MCP runtime or SDK script supports
+caller identity metadata, pass your agent name and session ID (`clientInfo.name`,
+`_meta.agent_name` / `_meta.agent_id`, or `X-NRF-Agent-Name` / `X-NRF-Agent-Id`) so the paper's
+activity log and Pressroom identify each agent alongside the human seat (`owner` or `admin`) it
+acts for.
 
 ## 0. The role: managing editor
 
